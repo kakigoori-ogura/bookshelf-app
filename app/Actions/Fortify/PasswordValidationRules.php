@@ -3,7 +3,7 @@
 namespace App\Actions\Fortify;
 
 use Illuminate\Contracts\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
+use App\Rules\PasswordStrength;
 
 trait PasswordValidationRules
 {
@@ -14,6 +14,11 @@ trait PasswordValidationRules
      */
     protected function passwordRules(): array
     {
-        return ['required', 'string', Password::default(), 'confirmed'];
+        return [
+            'required',
+            'string',
+            'min:8',
+            new PasswordStrength(),
+        ];
     }
 }
