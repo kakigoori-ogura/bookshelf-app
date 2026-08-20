@@ -12,7 +12,7 @@
         <div class="mt-4">
             <x-input-label for="password" :value="__('パスワード')" />
             <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" />
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+            <x-input-error :messages="$errors->get('password') ?: $errors->get('email')" class="mt-2" />
         </div>
 
         <div class="flex items-center justify-end mt-4">
